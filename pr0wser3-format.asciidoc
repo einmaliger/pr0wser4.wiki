@@ -118,7 +118,7 @@ Year that is associated with the scene. Specific meaning is up to the user. Migh
 ---
 
 Name:: `length`
-Type:: number
+Type:: string (format [HH:]MM:SS)
 Mandatory:: no
 
 Length of the scene, in seconds. Is automatically determined if the fields `begin` and `end` are given.
