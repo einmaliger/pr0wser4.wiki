@@ -57,7 +57,31 @@ File name of the file that contains the thumbnail. It must be located in the sub
 
 If not given, a thumbnail is looked for inside the .pr0wser by appending various image file extensions to the file name (including its extension).
 
-For example if `fileName` was `mymovie.wmv`, a thumb file named ´.pr0wser/mymovie.wmv.jpg` could be found.
+For example, if `fileName` was `mymovie.wmv`, a thumb file named ´.pr0wser/mymovie.wmv.jpg` could be found.
+
+---
+
+Name:: `webSite`
+Type:: string
+Mandatory:: no
+
+Website where the film/scene was found/produced.
+
+---
+
+Name:: `actors`
+Type:: string (comma-separated words)
+Mandatory:: no
+
+Identifiers of actors identified.
+
+---
+
+Name:: `cmdParm`
+Type:: string
+Mandatory:: no
+
+Command-line parameters to be given to the movie player when playing the scene. If this starts with a '/', it identifies an alternative movie player tobe used (for example `cmdParm: /usr/bin/mplayer`).
 
 ---
 
@@ -90,6 +114,14 @@ Type:: number
 Mandatory:: no
 
 Year that is associated with the scene. Specific meaning is up to the user. Might be production year or year of the movie purchase.
+
+---
+
+Name:: `length`
+Type:: number
+Mandatory:: no
+
+Length of the scene, in seconds. Is automatically determined if the fields `begin` and `end` are given.
 
 ---
 
