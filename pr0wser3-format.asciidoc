@@ -6,7 +6,7 @@
 
 == Basic formatting
 
-The file format is close to [JSON](https://www.json.org/), with the following notable changes:
+The file format is roughly similar to https://www.json.org/[JSON], with the following notable changes:
 
 * Strings do not have to be enclosed in quotation marks if they start with a letter and consists of only alphanumeric characters. This is especially true for keys.
 * No commas between elements
