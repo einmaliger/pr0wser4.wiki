@@ -1,0 +1,153 @@
+= File Format pr0wser3
+
+== Example
+
+(TODO: Insert example)
+
+== Basic formatting
+
+The file format is close to [JSON](https://www.json.org/), with the following notable changes:
+
+* Strings do not have to be enclosed in quotation marks if they start with a letter and consists of only alphanumeric characters. This is especially true for keys.
+* No commas between elements
+* Comments supported (starting with #)
+* No outer {} pair around the contents
+* The file consists of a number of key-value pairs, followed by a number of unnamed objects
+* Escaped characters are not supported
+
+== Header
+
+The header consists of the following fields:
+
+TODO
+
+== Scenes
+
+Each scene consists of the following fields:
+
+Name:: `fileName`
+Type:: string
+Mandatory:: yes
+
+Name of the file, including the file extension, that contains the scene.
+
+---
+
+Name:: `name`
+Type:: string
+Mandatory:: no
+
+Name of the scene that is displayed (default: fileName). This is especially useful, if a file contains more than one scene.
+
+---
+
+Name:: `directory`
+Type:: string
+Mandatory:: yes
+
+Directory, relative to `baseDir` that contains the file.
+
+---
+
+Name:: `thumbFileName`
+Type:: string
+Mandatory:: no
+
+File name of the file that contains the thumbnail. It must be located in the subdirectory .pr0wser inside the directory of the file.
+
+If not given, a thumbnail is looked for inside the .pr0wser by appending various image file extensions to the file name (including its extension).
+
+For example if `fileName` was `mymovie.wmv`, a thumb file named ´.pr0wser/mymovie.wmv.jpg` could be found.
+
+---
+
+Name:: `tags`
+Type:: string (comma-separated words)
+Mandatory:: yes
+
+List of tags associated with the file.
+
+---
+
+Name:: `begin`
+Type:: number
+Mandatory:: no
+
+Time index (in seconds) of the start of the scene.
+
+---
+
+Name:: `end`
+Type:: number
+Mandatory:: no
+
+Time index (in seconds) of the end of the scene.
+
+---
+
+Name:: `year`
+Type:: number
+Mandatory:: no
+
+Year that is associated with the scene. Specific meaning is up to the user. Might be production year or year of the movie purchase.
+
+---
+
+Name:: `numGirls`
+Type:: number
+Mandatory:: no
+
+Number of females in the scene. The special number 9999 is used to denote "many".
+
+---
+
+Name:: `numBoys`
+Type:: number
+Mandatory:: no
+
+Number of males in the scene. The special number 9999 is used to denote "many".
+
+---
+
+Name:: `basic`
+Type:: number
+Mandatory:: no
+
+This is a meta element to capture the most common case. An element `basic: _x_` is identical to the following definition:
+
+----
+year: x
+numGirls: 1
+numBoys: 1
+----
+
+---
+
+Name:: `score`
+Type:: number (from 0 to 100)
+Mandatory:: yes
+
+Rating of the scene.
+
+It is translated to a "star" rating as follows:
+
+[cols="1,1"]
+|===
+|>= 90
+|5 stars
+
+|75-89
+|4 stars
+
+|60-74
+|3 stars
+
+|40-59
+|2 stars
+
+|20-39
+|1 star
+
+|0-19
+|0 stars
+|===
